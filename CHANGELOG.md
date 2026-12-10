@@ -4,6 +4,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-10
+
 ### Added
 
 - Skill: `tauri-android-insets-and-test-apk` for Tauri 2 Android apps. It fixes content drawn under the status and navigation bars with a native insets plugin instead of CSS `env()` fallbacks, and adds a manual branch test APK workflow with a sanitized artifact name. Includes plugin and workflow references and evals.

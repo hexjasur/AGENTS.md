@@ -97,5 +97,5 @@ Skills are progressive-disclosure modules: metadata first, `SKILL.md` on activat
 
 ## Context
 
-Version: 1.7.1
+Version: 1.8.0
 Founder: [hexjasur](https://github.com/hexjasur)
