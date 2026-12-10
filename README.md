@@ -65,6 +65,7 @@ npx -y @hexjasur/agents-md --skills react-typescript,ui-ux-design           # in
 | Web platform | `web-seo` | Crawlability, metadata, canonical URLs, sitemaps, structured data |
 | Tauri | `tauri-best-practices` | Capabilities, CSP, Rust commands and IPC, testing, bundle size, CI, signing |
 | Tauri | `tauri-auto-update` | Signed updates, `latest.json`, release pipeline, in-app update flow |
+| Tauri | `tauri-android-insets-and-test-apk` | Android status and navigation bar insets natively, branch test APK workflow |
 | Engineering | `repo-quality` | Minimal diffs, tests, builds, releases, code review |
 | Engineering | `github-actions` | Least-privilege workflows, pinned actions, caching, releases, hardening |
 | Engineering | `skill-authoring` | Writing, evaluating, and splitting Agent Skills and `AGENTS.md` |

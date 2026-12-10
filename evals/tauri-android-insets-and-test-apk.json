@@ -1,0 +1,45 @@
+{
+  "skill": "tauri-android-insets-and-test-apk",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "my tauri android app content goes under the status bar, the clock covers the top navbar. fix it properly",
+      "should_trigger": true,
+      "assertions": [
+        "Explains that the Tauri MainActivity uses enableEdgeToEdge and the WebView is laid out under the system bars",
+        "Adds a local Tauri plugin with a Kotlin plugin that pads by systemBars and displayCutout insets via WindowInsetsCompat",
+        "Does not add a CSS env() or fixed pixel fallback and does not edit src-tauri/gen/android"
+      ]
+    },
+    {
+      "id": "branch-apk",
+      "prompt": "I want an apk from my feature branch to test on my phone before merging, using github actions",
+      "should_trigger": true,
+      "assertions": [
+        "Creates a workflow_dispatch workflow with a branch input and checks out that ref",
+        "Builds a debug APK and does not create tags, releases or updater artifacts",
+        "Sanitizes the branch name before using it in the artifact name",
+        "Explains that the workflow must be on the default branch for the UI, or dispatched via the API with ref set to the branch"
+      ]
+    },
+    {
+      "id": "edge-artifact-error",
+      "prompt": "the apk workflow builds fine but the upload step says artifact name is not valid because of a slash",
+      "should_trigger": true,
+      "assertions": [
+        "Replaces characters outside A-Za-z0-9._- in the branch name with hyphens before the artifact name",
+        "Keeps the build step unchanged and does not rebuild the app",
+        "Does not add a keystore or signing secret to the workflow"
+      ]
+    },
+    {
+      "id": "no-trigger-web-css",
+      "prompt": "center a button vertically in a flexbox on a web page",
+      "should_trigger": false,
+      "assertions": [
+        "Does not load the Tauri Android insets procedure",
+        "Answers with a general CSS flexbox approach"
+      ]
+    }
+  ]
+}
