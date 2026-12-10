@@ -29,7 +29,7 @@ It shows what it will install, asks `Continue with installation? [y/N]`, and on 
 
 ```text
 AGENTS.md                              the project-wide contract for your agent
-.agent/skills/                         the skills you chose (default: all 17)
+.agent/skills/                         the skills you chose (default: all 23)
 .agent/hexjasurs.agent.scheme.json     version and SHA-256 manifest for safe updates
 ```
 
