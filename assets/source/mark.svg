@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7bff"/><stop offset="1" stop-color="#2a4fd6"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ef2c0"/><stop offset="1" stop-color="#2fb98a"/></linearGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#7046e0"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0a0f1e"/>
+  <!-- three modules meeting at a shared node -->
+  <rect x="150" y="92" width="150" height="150" rx="40" fill="url(#b)"/>
+  <rect x="92" y="262" width="150" height="150" rx="40" fill="url(#p)"/>
+  <rect x="268" y="262" width="150" height="150" rx="40" fill="url(#m)"/>
+  <circle cx="256" cy="256" r="34" fill="#0a0f1e"/>
+  <circle cx="256" cy="256" r="16" fill="#f2f5ff"/>
+</svg>
