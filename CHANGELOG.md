@@ -4,6 +4,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
 ### Breaking
 
 - Skills are installed in `.agents/skills/` and `.claude/skills/`. Version 1 used `.agent/skills/`, which most agents never read. `update` migrates existing projects and keeps edited files.
