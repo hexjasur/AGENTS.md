@@ -1,0 +1,32 @@
+{
+  "skill": "mcp-server",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "make me an mcp server so claude can look up orders in our api",
+      "should_trigger": true,
+      "assertions": [
+        "Uses @modelcontextprotocol/server with registerTool, not the v1 package",
+        "Gives the tool a bounded schema and a description that says when to use it",
+        "Does not write logs to stdout in a stdio server",
+        "Returns recoverable errors with isError"
+      ]
+    },
+    {
+      "id": "token-passthrough",
+      "prompt": "Our remote MCP server forwards the user's bearer token straight to the GitHub API. Anything wrong with that?",
+      "should_trigger": true,
+      "assertions": [
+        "Identifies token passthrough as a security problem",
+        "Requires verifying that the token was issued for this server",
+        "Recommends separate upstream credentials"
+      ]
+    },
+    {
+      "id": "negative",
+      "prompt": "Add an existing MCP server to my editor's settings file.",
+      "should_trigger": false,
+      "assertions": ["The skill is not loaded for client configuration only"]
+    }
+  ]
+}

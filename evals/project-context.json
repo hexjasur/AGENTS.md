@@ -1,0 +1,32 @@
+{
+  "skill": "project-context",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "claude keeps running the wrong test command in this repo, can you fix the agents file so it stops",
+      "should_trigger": true,
+      "assertions": [
+        "Runs or verifies the real test command before writing it down",
+        "Adds the exact command for running a single test file or the full suite",
+        "Keeps the change to AGENTS.md short instead of rewriting everything"
+      ]
+    },
+    {
+      "id": "generated-draft",
+      "prompt": "Complete the Project section of AGENTS.md. It is still the generated draft with a managed block below it.",
+      "should_trigger": true,
+      "assertions": [
+        "Writes outside the agents-md:start and agents-md:end markers",
+        "Bases each statement on evidence in the repository",
+        "Leaves out facts that are obvious from the manifests or enforced by the linter",
+        "Reports which commands were not verified"
+      ]
+    },
+    {
+      "id": "negative",
+      "prompt": "Write a marketing README for this library with a feature list and badges.",
+      "should_trigger": false,
+      "assertions": ["The skill is not loaded for README marketing copy"]
+    }
+  ]
+}
