@@ -1,0 +1,31 @@
+{
+  "skill": "nextjs-app-router",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "i edit a post in my next 16 app and the list still shows the old title until i refresh a few times",
+      "should_trigger": true,
+      "assertions": [
+        "Checks which caching model the app uses",
+        "Recommends updateTag in the Server Action for read-your-own-writes",
+        "Does not recommend the single-argument form of revalidateTag"
+      ]
+    },
+    {
+      "id": "auth-in-proxy",
+      "prompt": "Our Next.js 16 app checks login in proxy.ts and the delete Server Action has no check of its own. Is that enough?",
+      "should_trigger": true,
+      "assertions": [
+        "States that a Server Action can be called directly with a POST request",
+        "Requires authentication and an ownership check inside the action or data access layer",
+        "Describes the proxy check as optimistic only"
+      ]
+    },
+    {
+      "id": "negative",
+      "prompt": "Set up routing in my Vite React single-page app.",
+      "should_trigger": false,
+      "assertions": ["The skill is not loaded for a non-Next.js app"]
+    }
+  ]
+}
