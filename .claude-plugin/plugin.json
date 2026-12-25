@@ -1,0 +1,10 @@
+{
+  "name": "agents-md",
+  "version": "1.8.0",
+  "description": "Reviewed Agent Skills for web, backend, desktop, Python, Rust, Ren'Py, and AI projects",
+  "author": { "name": "hexjasur", "url": "https://github.com/hexjasur" },
+  "homepage": "https://github.com/hexjasur/AGENTS.md",
+  "repository": "https://github.com/hexjasur/AGENTS.md",
+  "license": "MIT",
+  "keywords": ["skills", "agents.md", "code-review", "web", "tauri"]
+}

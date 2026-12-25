@@ -1,0 +1,12 @@
+{
+  "name": "hexjasur",
+  "owner": { "name": "hexjasur", "url": "https://github.com/hexjasur" },
+  "description": "Agent Skills by hexjasur",
+  "plugins": [
+    {
+      "name": "agents-md",
+      "source": "./",
+      "description": "Reviewed Agent Skills for web, backend, desktop, Python, Rust, Ren'Py, and AI projects"
+    }
+  ]
+}
