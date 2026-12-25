@@ -1,10 +1,10 @@
 ---
 name: numerical-methods
-description: Implement, test, and document numerical algorithms: root finding (bisection, Newton, secant), interpolation, numerical integration and differentiation, linear systems, ODE solvers, and least squares. Use when writing or reviewing numeric code, handling floating-point error, choosing tolerances and stopping criteria, checking convergence and order, or writing tests and docs for a numerical methods library or course repository.
+description: Implement, test, and document numerical algorithms, covering root finding (bisection, Newton, secant), interpolation, numerical integration and differentiation, linear systems, ODE solvers, and least squares. Use when writing or reviewing numeric code, handling floating-point error, choosing tolerances and stopping criteria, checking convergence and order, or writing tests and docs for a numerical methods library or course repository.
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
+  version: "1.0.1"
   last_reviewed: "2026-10-30"
 ---
 

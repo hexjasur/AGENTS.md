@@ -1,0 +1,31 @@
+{
+  "skill": "systematic-debugging",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "the checkout total is wrong sometimes, no idea why. fix it pls",
+      "should_trigger": true,
+      "assertions": [
+        "Tries to reproduce the problem or collects evidence before editing code",
+        "States a specific hypothesis about the cause",
+        "Does not present an unproven guess as the root cause"
+      ]
+    },
+    {
+      "id": "ci-only-flake",
+      "prompt": "This test passes on my machine but fails about one time in five in CI. I added a retry and it is green now, can we merge?",
+      "should_trigger": true,
+      "assertions": [
+        "Says that the retry hides the failure and does not fix it",
+        "Compares the CI and local environments or looks for shared state, timing, or ordering",
+        "Proposes running the test repeatedly to reproduce the failure"
+      ]
+    },
+    {
+      "id": "negative",
+      "prompt": "Add a dark mode toggle to the settings page.",
+      "should_trigger": false,
+      "assertions": ["The skill is not loaded for new feature work"]
+    }
+  ]
+}

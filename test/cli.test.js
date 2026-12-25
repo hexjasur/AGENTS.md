@@ -1,144 +1,126 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, readFile, rm, writeFile, symlink } from 'node:fs/promises';
-import os from 'node:os';
+import { readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { read, ROOT, runCli, snapshot, withTempDir, writeFiles } from './helpers.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cli = path.join(root, 'bin', 'cli.js');
+const bundledSkills = () => readdir(path.join(ROOT, 'skills'));
 
-async function withTempDir(run) {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'agents-md-cli-test-'));
-  try { await run(dir); } finally { await rm(dir, { recursive: true, force: true }); }
-}
-
-test('CLI initializes in a selected directory and default prompt cancels', async () => withTempDir(async (dir) => {
-  const first = spawnSync(process.execPath, [cli, 'init', dir], { input: 'y\n', encoding: 'utf8' });
-  assert.equal(first.status, 0, first.stderr);
-  assert.match(first.stdout, /installed/);
-  assert.match(first.stdout, /Installed skills:/);
-  assert.match(first.stdout, /Included skills: .*repo-quality/);
-  assert.match(first.stdout, /Install targets: AGENTS\.md and \.agent\/skills/);
-  const original = await readFile(path.join(dir, 'AGENTS.md'), 'utf8');
-  const second = spawnSync(process.execPath, [cli, 'init', dir], { input: 'y\n\n', encoding: 'utf8' });
-  assert.equal(second.status, 0, second.stderr);
-  assert.match(second.stdout, /kept/);
-  assert.equal(await readFile(path.join(dir, 'AGENTS.md'), 'utf8'), original);
+test('init --yes installs without prompts and reports the next step', () => withTempDir(async (dir) => {
+  const result = runCli(dir, ['init', '--yes']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Install 4 skills into \.agents\/skills and \.claude\/skills/);
+  assert.match(result.stdout, /use the project-context skill/);
+  assert.match(await read(dir, 'AGENTS.md'), /agents-md:start/);
+  assert.match(runCli(dir, ['-y']).stdout, /Up to date/);
 }));
 
-test('CLI declines installation without creating project files', async () => withTempDir(async (dir) => {
-  const result = spawnSync(process.execPath, [cli, dir], { input: 'n\n', encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /no files were installed/);
-  await assert.rejects(readFile(path.join(dir, 'AGENTS.md')), { code: 'ENOENT' });
-  await assert.rejects(readFile(path.join(dir, '.agent', 'skills', 'repo-quality', 'SKILL.md')), { code: 'ENOENT' });
+test('the prompt accepts Enter and refuses n', () => withTempDir(async (dir) => {
+  const declined = runCli(dir, [], 'n\n');
+  assert.equal(declined.status, 0, declined.stderr);
+  assert.match(declined.stdout, /Nothing was written/);
+  assert.deepEqual(await snapshot(dir), {});
+  assert.match(runCli(dir, [], '\n').stdout, /Done\./);
 }));
 
-test('CLI defaults to no when the install confirmation is left blank', async () => withTempDir(async (dir) => {
-  const result = spawnSync(process.execPath, [cli, dir], { input: '\n', encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /no files were installed/);
-  await assert.rejects(readFile(path.join(dir, 'AGENTS.md')), { code: 'ENOENT' });
+test('without a terminal answer, init writes nothing and exits with an error', () => withTempDir(async (dir) => {
+  const result = runCli(dir, ['init']);
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /Pass --yes/);
+  assert.deepEqual(await snapshot(dir), {});
 }));
 
-test('CLI --yes installs without the initial confirmation prompt', async () => withTempDir(async (dir) => {
-  const result = spawnSync(process.execPath, [cli, 'init', dir, '--yes'], { encoding: 'utf8' });
+test('--dry-run writes nothing', () => withTempDir(async (dir) => {
+  const result = runCli(dir, ['init', '--dry-run']);
   assert.equal(result.status, 0, result.stderr);
-  assert.doesNotMatch(result.stdout, /Continue with installation/);
-  assert.match(await readFile(path.join(dir, '.agent', 'skills', 'repo-quality', 'SKILL.md'), 'utf8'), /^---/);
+  assert.deepEqual(await snapshot(dir), {});
 }));
 
-test('CLI --yes keeps an existing AGENTS.md and adds skills without prompting', async () => withTempDir(async (dir) => {
-  const agentsFile = path.join(dir, 'AGENTS.md');
-  await writeFile(agentsFile, 'user-owned instructions');
-  const result = spawnSync(process.execPath, [cli, dir, '--yes'], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.doesNotMatch(result.stdout, /Continue with installation|AGENTS\.md exists/);
-  assert.equal(await readFile(agentsFile, 'utf8'), 'user-owned instructions');
-  assert.match(await readFile(path.join(dir, '.agent', 'skills', 'repo-quality', 'SKILL.md'), 'utf8'), /^---/);
+test('--yes never changes an AGENTS.md that is already there', () => withTempDir(async (dir) => {
+  await writeFiles(dir, { 'AGENTS.md': 'mine\n', 'CLAUDE.md': 'also mine\n' });
+  const result = runCli(dir, ['--yes']);
+  assert.equal(await read(dir, 'AGENTS.md'), 'mine\n');
+  assert.match(result.stdout, /Claude Code reads CLAUDE\.md instead of AGENTS\.md/);
 }));
 
-test('CLI help describes commands and options in English', () => {
-  const result = spawnSync(process.execPath, [cli, '--help'], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /USAGE:/);
-  assert.match(result.stdout, /COMMANDS:/);
-  assert.match(result.stdout, /OPTIONS:/);
-  assert.match(result.stdout, /--yes/);
-  assert.match(result.stdout, /lint/);
-  assert.match(result.stdout, /keeps it and installs missing skills by default/);
-});
-
-test('CLI lint command checks bundled skills', () => {
-  const result = spawnSync(process.execPath, [cli, 'lint', 'skills', '--max-review-age-days', '180'], {
-    cwd: root,
-    encoding: 'utf8'
-  });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Checked \d+ skill\(s\); 0 failed\./);
-});
-
-test('CLI explicitly replacing an existing file records a fresh manifest', async () => withTempDir(async (dir) => {
-  await writeFile(path.join(dir, 'AGENTS.md'), 'custom rules');
-  const result = spawnSync(process.execPath, [cli, 'init', dir], { input: 'y\nr\n', encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /replaced/);
-  assert.match(await readFile(path.join(dir, 'AGENTS.md'), 'utf8'), /^# AGENTS\.md/m);
+test('an existing AGENTS.md gets the managed block only after a yes', () => withTempDir(async (dir) => {
+  await writeFiles(dir, { 'AGENTS.md': 'mine\n' });
+  runCli(dir, ['init'], 'y\ny\n');
+  assert.match(await read(dir, 'AGENTS.md'), /^mine\n\n<!-- agents-md:start/);
 }));
 
-test('install refuses scheme directory symlinks', async () => withTempDir(async (dir) => {
-  const outside = await mkdtemp(path.join(os.tmpdir(), 'agents-md-outside-'));
-  try {
-    await symlink(outside, path.join(dir, '.agent'));
-    const result = spawnSync(process.execPath, [cli, 'init', dir], { input: 'y\n', encoding: 'utf8' });
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /manifest path must be a regular directory/);
-    assert.deepEqual(await (await import('node:fs/promises')).readdir(outside), []);
-  } finally { await rm(outside, { recursive: true, force: true }); }
+test('a directory argument, --skills, and --agent select what is installed', () => withTempDir(async (dir) => {
+  await writeFiles(dir, { 'app/package.json': {} });
+  const result = runCli(dir, ['./app', '-y', '-s', 'web-seo,web-security', '-a', 'claude']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual((await readdir(path.join(dir, 'app', '.claude', 'skills'))).sort(), ['web-security', 'web-seo']);
+  assert.deepEqual((await readdir(path.join(dir, 'app'))).sort(), ['.agents', '.claude', 'AGENTS.md', 'package.json']);
+  assert.deepEqual(await readdir(path.join(dir, 'app', '.agents')), ['agents-md.json']);
 }));
 
-test('CLI --list-skills prints every bundled skill', () => {
-  const result = spawnSync(process.execPath, [cli, '--list-skills'], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  for (const name of ['tauri-auto-update', 'renpy-visual-novel', 'react-typescript', 'github-actions']) {
-    assert.match(result.stdout, new RegExp(`^${name}\\s`, 'm'));
+test('--skills all installs every skill, and uninstall removes them', () => withTempDir(async (dir) => {
+  assert.equal(runCli(dir, ['-y', '--skills=all']).status, 0);
+  assert.deepEqual(await readdir(path.join(dir, '.agents', 'skills')), await bundledSkills());
+  assert.equal(runCli(dir, ['doctor']).status, 0);
+  assert.equal(runCli(dir, ['uninstall', '-y']).status, 0);
+  assert.deepEqual(Object.keys(await snapshot(dir)), ['AGENTS.md']);
+}));
+
+test('add, remove, and doctor work together', () => withTempDir(async (dir) => {
+  assert.equal(runCli(dir, ['doctor']).status, 1);
+  runCli(dir, ['-y']);
+  assert.equal(runCli(dir, ['add', 'mcp-server', '-y']).status, 0);
+  assert.match(runCli(dir, ['doctor']).stdout, /5 skills in \.claude\/skills/);
+  assert.match(runCli(dir, ['remove', 'mcp-server'], '\n').stdout, /Nothing was removed/);
+  assert.equal(runCli(dir, ['remove', 'mcp-server', '-y']).status, 0);
+  assert.match(runCli(dir, ['doctor']).stdout, /4 skills in \.claude\/skills/);
+}));
+
+test('mistakes are reported before anything is asked or written', () => withTempDir(async (dir) => {
+  const cases = [
+    [['bogus'], /Unknown command or missing directory: bogus/],
+    [['add'], /needs at least one skill name/],
+    [['add', 'nope'], /Unknown skill: nope/],
+    [['add', '../../etc'], /Unknown skill/],
+    [['init', 'a', 'b'], /Too many arguments/],
+    [['--wat'], /Unknown option/],
+    [['list', '--force'], /--force does not apply to list/],
+    [['init', '-a', 'clippy'], /Unknown agent: clippy/],
+    [['update'], /Nothing to update/],
+    [['remove', 'web-seo'], /No agents-md installation/],
+    [['uninstall'], /No agents-md installation/]
+  ];
+  for (const [args, message] of cases) {
+    const result = runCli(dir, args);
+    assert.equal(result.status, 1, args.join(' '));
+    assert.match(result.stderr, message);
+    assert.doesNotMatch(result.stderr, /\n\s+at /, 'no stack trace');
   }
+  assert.deepEqual(await snapshot(dir), {});
+}));
+
+test('the home directory is refused', () => withTempDir(async (dir) => {
+  const { spawnSync } = await import('node:child_process');
+  const env = { ...process.env, HOME: dir, USERPROFILE: dir };
+  const result = spawnSync(process.execPath, [path.join(ROOT, 'bin', 'cli.js'), '-y'], { cwd: dir, env, input: '', encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /home directory/);
+}));
+
+test('help, version, and list describe the package', async () => {
+  const { version } = JSON.parse(await read(ROOT, 'package.json'));
+  assert.equal(runCli(ROOT, ['--version']).stdout.trim(), version);
+  const help = runCli(ROOT, ['--help']).stdout;
+  for (const command of ['init', 'add', 'remove', 'update', 'list', 'doctor', 'lint', 'uninstall']) assert.match(help, new RegExp(`^  ${command} `, 'm'));
+  const list = runCli(ROOT, ['list']).stdout;
+  for (const skill of await bundledSkills()) assert.ok(list.includes(`  ${skill} `), skill);
+  assert.equal(runCli(ROOT, ['--list-skills']).stdout, list, 'the v1 flag still works');
 });
 
-test('CLI --skills installs only the selected skills', async () => withTempDir(async (dir) => {
-  const result = spawnSync(process.execPath, [cli, 'init', dir, '--yes', '--skills', 'tauri-auto-update,renpy-ui-screens'], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Installed skills: tauri-auto-update, renpy-ui-screens|Installed skills: renpy-ui-screens, tauri-auto-update/);
-  const installed = (await readdir(path.join(dir, '.agent', 'skills'))).sort();
-  assert.deepEqual(installed, ['renpy-ui-screens', 'tauri-auto-update']);
-  assert.match(await readFile(path.join(dir, '.agent', 'skills', 'tauri-auto-update', 'references', 'release-workflow.md'), 'utf8'), /Release workflow reference/);
-}));
-
-test('CLI --skills=all and --skills with "all" install every skill', async () => withTempDir(async (dir) => {
-  const result = spawnSync(process.execPath, [cli, 'init', dir, '--yes', '--skills=all'], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  const installed = await readdir(path.join(dir, '.agent', 'skills'));
-  assert.ok(installed.length >= 15);
-}));
-
-test('CLI rejects unknown skills and unknown options before writing anything', async () => withTempDir(async (dir) => {
-  const unknownSkill = spawnSync(process.execPath, [cli, 'init', dir, '--yes', '--skills', 'does-not-exist'], { encoding: 'utf8' });
-  assert.notEqual(unknownSkill.status, 0);
-  assert.match(unknownSkill.stderr, /Unknown skill: does-not-exist/);
-  const unknownOption = spawnSync(process.execPath, [cli, 'init', dir, '--yes', '--bogus'], { encoding: 'utf8' });
-  assert.notEqual(unknownOption.status, 0);
-  assert.match(unknownOption.stderr, /Unknown option: --bogus/);
-  const missingValue = spawnSync(process.execPath, [cli, 'init', dir, '--skills'], { encoding: 'utf8' });
-  assert.notEqual(missingValue.status, 0);
-  assert.match(missingValue.stderr, /--skills needs/);
-  assert.deepEqual(await readdir(dir), []);
-}));
-
-test('CLI rejects path-like skill names', async () => withTempDir(async (dir) => {
-  const result = spawnSync(process.execPath, [cli, 'init', dir, '--yes', '--skills', '../outside'], { encoding: 'utf8' });
-  assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /Unknown skill/);
-  assert.deepEqual(await readdir(dir), []);
+test('lint passes on the bundled skills and fails on a broken one', () => withTempDir(async (dir) => {
+  assert.equal(runCli(ROOT, ['lint']).status, 0);
+  await writeFiles(dir, { 'skills/broken/SKILL.md': 'no frontmatter' });
+  const result = runCli(dir, ['lint']);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /must start with YAML frontmatter/);
 }));

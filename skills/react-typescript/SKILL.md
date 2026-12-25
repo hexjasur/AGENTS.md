@@ -4,8 +4,8 @@ description: Write and review modern React 19+ with strict TypeScript, including
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
-  last_reviewed: "2026-10-25"
+  version: "1.1.0"
+  last_reviewed: "2026-12-25"
 ---
 
 # React and TypeScript
@@ -51,10 +51,13 @@ Prefer simple, pure components and let the type system and the framework do the 
 - `useEffect` that sets state from other state creates extra renders and bugs; compute the value in render instead.
 - In React 19, `ref` is a regular prop on function components, `forwardRef` is no longer required, `defaultProps` for function components is removed (use default parameters), and `ReactDOM.render` is gone (`createRoot`).
 - Prefer `<form action={fn}>` with `useActionState`, `useFormStatus`, and `useOptimistic` for mutations; read uncontrolled inputs through `FormData` instead of controlling every field.
+- When an effect must read the latest props without re-running, move that logic into `useEffectEvent` (React 19.2+). Call it only from effects, and leave it out of the dependency list. Do not use it just to silence the linter.
+- To hide a subtree but keep its state, use `<Activity mode="hidden">` (React 19.2+). Its effects are cleaned up while it is hidden.
 - Use `useTransition` or `useDeferredValue` to keep input responsive during expensive updates; use virtualization for long lists.
 - Context re-renders every consumer when its value changes. Split contexts by update frequency and memoize provider values.
 - `fetch().json()` and `JSON.parse` return untyped data; validate before trusting it.
 - Event types are specific: `React.ChangeEvent<HTMLInputElement>`, `React.FormEvent<HTMLFormElement>`. Use `React.ReactNode` for children.
+- TypeScript 7 removed `baseUrl`, `moduleResolution: "node"`, and `target: "es5"`, and `types` now defaults to `[]`. After an upgrade, missing globals such as `process` or `describe` mean that you must list them in `types`.
 - In a Tauri app, do not assume server rendering or a browser-only API is always present; guard desktop-only calls (see `tauri-best-practices`).
 
 ## Report format

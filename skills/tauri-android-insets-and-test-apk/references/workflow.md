@@ -1,6 +1,6 @@
 # Branch test APK workflow
 
-File: `.github/workflows/android-test-apk.yml`
+File: `.github/workflows/android-test-apk.yml`. The template uses Bun; replace the setup, install, and `bunx` lines for another package manager. Replace each `<sha>` with the full commit SHA of the release you reviewed.
 
 ```yaml
 name: Android Test APK
@@ -13,7 +13,7 @@ on:
       branch:
         description: 'Branch to build'
         required: true
-        default: 'master'
+        default: 'main'
         type: string
 
 permissions:
@@ -31,26 +31,27 @@ jobs:
 
     steps:
       - name: Checkout selected branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@<sha> # v7
         with:
           ref: ${{ inputs.branch }}
+          persist-credentials: false
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@<sha> # v2
         with:
           bun-version: latest
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@<sha> # v6
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@<sha> # v6
 
       - name: Setup NDK
-        uses: nttld/setup-ndk@v1
+        uses: nttld/setup-ndk@<sha> # v1
         id: setup-ndk
         with:
           ndk-version: r26d
@@ -65,7 +66,7 @@ jobs:
         run: rustup target add aarch64-linux-android
 
       - name: Rust Cache
-        uses: swatinem/rust-cache@v2
+        uses: swatinem/rust-cache@<sha> # v2
         with:
           workspaces: './src-tauri -> target'
           prefix-key: 'v1-tauri-android-test'
@@ -75,10 +76,10 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Initialize Android Project
-        run: bun run tauri:android:init
+        run: bunx tauri android init
 
       - name: Build debug APK (arm64)
-        run: bun run tauri:android:build --apk --debug --target aarch64
+        run: bunx tauri android build --apk --debug --target aarch64
 
       - name: Locate APK
         id: apk
@@ -97,15 +98,15 @@ jobs:
         run: echo "name=$(printf '%s' "$BRANCH" | tr -c 'A-Za-z0-9._-' '-')" >> "$GITHUB_OUTPUT"
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@<sha> # v7
         with:
-          name: numeric-methods-test-${{ steps.safe.outputs.name }}-${{ github.run_number }}
+          name: my-app-test-${{ steps.safe.outputs.name }}-${{ github.run_number }}
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
           retention-days: 14
 ```
 
-Change the artifact prefix `numeric-methods-test` to the app's name.
+Change the artifact prefix `my-app-test` to the app's name.
 
 ## Dispatch
 

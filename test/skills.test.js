@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -91,8 +92,8 @@ test('every reference file is linked from SKILL.md and every relative link resol
   }
 });
 
-test('skills and AGENTS.md carry no secrets or machine-specific paths', async () => {
-  const files = [path.join(root, 'AGENTS.md')];
+test('skills, templates, and AGENTS.md carry no secrets or machine-specific paths', async () => {
+  const files = ['AGENTS.md', 'templates/core.md', 'templates/web.md', 'templates/typescript.md'].map((file) => path.join(root, file));
   for (const name of await listSkills()) {
     const skillPath = path.join(skillsRoot, name);
     files.push(path.join(skillPath, 'SKILL.md'));
@@ -109,11 +110,11 @@ test('skills and AGENTS.md carry no secrets or machine-specific paths', async ()
   }
 });
 
-test('AGENTS.md version matches package.json', async () => {
-  const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
-  const agents = await readFile(path.join(root, 'AGENTS.md'), 'utf8');
-  const escapedVersion = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  assert.match(agents, new RegExp(`^Version: ${escapedVersion}$`, 'm'));
+test('the plugin manifests match the package', async () => {
+  const load = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+  const [pkg, plugin, marketplace] = await Promise.all(['package.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json'].map(load));
+  assert.equal(plugin.version, pkg.version);
+  assert.deepEqual(marketplace.plugins.map(({ name }) => name), [plugin.name]);
 });
 
 test('every skill has an eval file with positive, edge, and negative prompts', async () => {
@@ -139,13 +140,22 @@ test('every skill has an eval file with positive, edge, and negative prompts', a
   }
 });
 
-test('AGENTS.md and README list every bundled skill', async () => {
-  const skills = (await readdir(skillsRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
-  const agents = await readFile(path.join(root, 'AGENTS.md'), 'utf8');
-  const readme = await readFile(path.join(root, 'README.md'), 'utf8');
-  for (const skill of skills) {
-    assert.ok(agents.includes(`\`${skill}\``), `AGENTS.md is missing ${skill}`);
-    assert.ok(readme.includes(skill), `README.md is missing ${skill}`);
+test('catalog.json lists every bundled skill exactly once', async () => {
+  const { categories } = JSON.parse(await readFile(path.join(root, 'catalog.json'), 'utf8'));
+  const listed = Object.values(categories).flatMap((entries) => Object.keys(entries));
+  assert.deepEqual(listed.sort(), await listSkills());
+});
+
+test('the README skill table matches catalog.json', () => {
+  const result = spawnSync(process.execPath, [path.join(root, 'scripts', 'sync-docs.js'), '--check'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('skills that name another skill use a name that exists', async () => {
+  const skills = await listSkills();
+  for (const name of skills) {
+    const content = await readFile(path.join(skillsRoot, name, 'SKILL.md'), 'utf8');
+    for (const [, target] of content.matchAll(/\(see `([a-z0-9-]+)`/g)) assert.ok(skills.includes(target), `${name} points to missing skill ${target}`);
   }
 });
 

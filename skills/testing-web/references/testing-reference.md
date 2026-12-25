@@ -1,6 +1,6 @@
 # Testing reference
 
-Load this after `SKILL.md` when configuring tools or writing tests. Adjust paths and package manager to the project.
+Load this after `SKILL.md` when configuring tools or writing tests. Adjust paths and package manager to the project. The examples target Vitest 5 and MSW 3, which need Node.js 22.12 or later; see "Older versions" below.
 
 ## Vitest setup (component tests)
 
@@ -15,7 +15,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     restoreMocks: true,
-    clearMocks: true,
     coverage: { provider: 'v8', reporter: ['text', 'html'] },
   },
 });
@@ -28,7 +27,7 @@ import { afterAll, afterEach, beforeAll } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { server } from './server';
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 afterEach(() => {
   cleanup();
   server.resetHandlers();
@@ -36,7 +35,19 @@ afterEach(() => {
 afterAll(() => server.close());
 ```
 
-`onUnhandledRequest: 'error'` fails tests that make unexpected network calls.
+`onUnhandledFrame: 'error'` fails tests that make unexpected network calls.
+
+### Older versions
+
+| Topic | Before | Now |
+| --- | --- | --- |
+| MSW unhandled calls | `onUnhandledRequest` (v2) | `onUnhandledFrame` (v3) |
+| MSW GraphQL | `import { graphql } from 'msw'` | `import { graphql } from 'msw/graphql'` |
+| MSW cookies in Node.js | Stored between requests | Not managed; read the resolver's `cookies` argument |
+| MSW modules | CommonJS and ESM | ESM only |
+| Vitest `clearMocks` | `false` by default (v4) | `true` by default (v5) |
+| Vitest `-t` pattern | Names joined with a space | Names joined with ` > ` |
+| Vitest and Vite | Bundled dependency | Peer dependency: install `vite` 6.4 or later yourself |
 
 ## MSW handlers
 
@@ -141,7 +152,7 @@ test('home page loads and has no obvious a11y violations', async ({ page }) => {
 - run: npx playwright install --with-deps chromium
 - run: npx playwright test
 - if: failure()
-  uses: actions/upload-artifact@v4
+  uses: actions/upload-artifact@<sha> # v7
   with:
     name: playwright-report
     path: playwright-report/
@@ -162,5 +173,6 @@ Pin actions to full commit SHAs (see `github-actions`).
 - [Vitest](https://vitest.dev/)
 - [Testing Library guiding principles](https://testing-library.com/docs/guiding-principles/)
 - [Playwright best practices](https://playwright.dev/docs/best-practices)
+- [Vitest migration guide](https://vitest.dev/guide/migration)
 - [Mock Service Worker](https://mswjs.io/docs/)
 - [Tauri mocking](https://v2.tauri.app/develop/tests/mocking/)

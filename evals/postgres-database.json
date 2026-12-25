@@ -1,0 +1,32 @@
+{
+  "skill": "postgres-database",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "need to add a required country column to our users table in postgres, its like 40 million rows and prod is live",
+      "should_trigger": true,
+      "assertions": [
+        "Splits the change into steps that stay compatible with the running app",
+        "Backfills in batches, or uses a constant default and explains why that is fast",
+        "Avoids a full table scan under an exclusive lock when setting NOT NULL",
+        "Sets lock_timeout for the migration"
+      ]
+    },
+    {
+      "id": "lost-update",
+      "prompt": "Two requests can spend the same credit balance twice. We read the balance with Prisma, check it, then write the new value.",
+      "should_trigger": true,
+      "assertions": [
+        "Identifies the read-then-write race",
+        "Proposes an atomic conditional update, a row lock, or serializable isolation with retries",
+        "Recommends a CHECK constraint as a backstop"
+      ]
+    },
+    {
+      "id": "negative",
+      "prompt": "Store the user's settings in a local SQLite file in my Tauri app.",
+      "should_trigger": false,
+      "assertions": ["The skill is not loaded; local-data-sqlite is the better match"]
+    }
+  ]
+}

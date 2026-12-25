@@ -1,0 +1,31 @@
+{
+  "skill": "python-best-practices",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "clean up this python script, it reads a csv and calls an api for each row and its super slow",
+      "should_trigger": true,
+      "assertions": [
+        "Bounds the concurrency of the API calls instead of starting them all at once",
+        "Uses a context manager and an explicit encoding for the CSV file",
+        "Adds a timeout and handles failed responses without a bare except"
+      ]
+    },
+    {
+      "id": "lost-task",
+      "prompt": "Our FastAPI app starts background work with asyncio.create_task and sometimes the work just never finishes, with no error in the logs. Why?",
+      "should_trigger": true,
+      "assertions": [
+        "Explains that the event loop keeps only a weak reference to the task",
+        "Explains that the exception of an unawaited task can go unnoticed",
+        "Recommends TaskGroup or keeping a strong reference and handling the result"
+      ]
+    },
+    {
+      "id": "negative",
+      "prompt": "Fix the borrow checker error in this Rust function.",
+      "should_trigger": false,
+      "assertions": ["The skill is not loaded for Rust work"]
+    }
+  ]
+}

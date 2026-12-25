@@ -1,10 +1,10 @@
 ---
 name: rust-best-practices
-description: Write, review, and harden Rust code for applications, CLIs, and Tauri backends: ownership and borrowing, error handling with thiserror and anyhow, async with Tokio, unsafe, clippy, rustfmt, cargo-audit and cargo-deny, testing, and release builds. Use when writing or reviewing Rust, fixing borrow checker or lifetime errors, designing error types, handling async and blocking work, or setting up Rust CI.
+description: Write, review, and harden Rust code for applications, CLIs, and Tauri backends, covering ownership and borrowing, error handling with thiserror and anyhow, async with Tokio, unsafe, clippy, rustfmt, cargo-audit and cargo-deny, testing, and release builds. Use when writing or reviewing Rust, fixing borrow checker or lifetime errors, designing error types, handling async and blocking work, or setting up Rust CI.
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
+  version: "1.0.1"
   last_reviewed: "2026-10-30"
 ---
 

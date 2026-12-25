@@ -1,0 +1,33 @@
+{
+  "skill": "npm-package-publishing",
+  "evals": [
+    {
+      "id": "casual",
+      "prompt": "i want to put this cli on npm, what do i need to change before i publish",
+      "should_trigger": true,
+      "assertions": [
+        "Checks bin, the shebang, files, and engines in package.json",
+        "Inspects the tarball with npm pack before publishing",
+        "Installs the packed tarball in a separate directory to test it",
+        "Does not run npm publish without explicit instruction"
+      ]
+    },
+    {
+      "id": "replace-token",
+      "prompt": "Our release workflow uses an NPM_TOKEN secret. How do we get rid of it? The first try with OIDC failed with ENEEDAUTH.",
+      "should_trigger": true,
+      "assertions": [
+        "Configures a trusted publisher and id-token: write on the publish job",
+        "Checks the minimum npm and Node.js versions",
+        "Checks that the workflow file name matches the npm configuration exactly",
+        "Recommends revoking the old token afterward"
+      ]
+    },
+    {
+      "id": "negative",
+      "prompt": "Install lodash and use debounce in the search box.",
+      "should_trigger": false,
+      "assertions": ["The skill is not loaded for consuming a package"]
+    }
+  ]
+}

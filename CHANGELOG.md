@@ -4,6 +4,36 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
+### Breaking
+
+- Skills are installed in `.agents/skills/` and `.claude/skills/`. Version 1 used `.agent/skills/`, which most agents never read. `update` migrates existing projects and keeps edited files.
+- `init` installs the skills that match the project instead of all of them. Use `--skills all` for the old behavior.
+- `AGENTS.md` is a short managed block inside your file instead of a whole file. The interactive "replace" and "delete" choices are gone; use `--append` or `--force`.
+- The manifest is `.agents/agents-md.json`. The npm package no longer contains `AGENTS.md`, `assets/`, `evals/`, or `install-agents.sh`.
+
+### Added
+
+- Project detection for JavaScript, Tauri, Rust, Python, Ren'Py, databases, MCP, and CI, with the reason for every suggested skill.
+- Commands: `add`, `remove`, `doctor`, `list`, and `uninstall`. Options: `--dry-run`, `--agent`, `--append`, `--dir`, and short flags.
+- Skills: `project-context`, `systematic-debugging`, `nextjs-app-router`, `postgres-database`, `mcp-server`, `npm-package-publishing`, `python-best-practices`, `git-workflow`, and `error-handling-observability`.
+- Claude Code plugin marketplace: `/plugin marketplace add hexjasur/AGENTS.md`.
+- The linter reports unquoted frontmatter values that strict YAML parsers reject.
+- CI runs on Node.js 24 and 26, and on Windows.
+
+### Changed
+
+- `testing-web` covers Vitest 5 and MSW 3. `react-typescript` covers React 19.2 and TypeScript 7. `github-actions` uses current action versions and npm trusted publishing.
+- `tauri-android-insets-and-test-apk` works with any package manager and no longer contains details of one project.
+
+### Fixed
+
+- `update` now refreshes installed skills. Version 1 only added missing ones, so skills never received corrections.
+- Five skills had descriptions that are invalid YAML, so strict clients could skip them: `i18n-localization`, `llm-agent-integration`, `local-data-sqlite`, `numerical-methods`, and `rust-best-practices`.
+- An unknown command no longer creates a directory with that name.
+- Converted line endings on Windows no longer count as edits.
+
 ## [1.8.0] - 2026-12-10
 
 ### Added

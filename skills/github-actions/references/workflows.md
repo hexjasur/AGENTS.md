@@ -26,12 +26,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22]
+        node: [22, 24, 26]
     steps:
-      - uses: actions/checkout@<sha> # v4
+      - uses: actions/checkout@<sha> # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@<sha> # v4
+      - uses: actions/setup-node@<sha> # v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -93,24 +93,22 @@ jobs:
     environment: release
     permissions:
       contents: write     # create the GitHub release
-      id-token: write     # OIDC / npm provenance
+      id-token: write     # OIDC for npm trusted publishing
     steps:
-      - uses: actions/checkout@<sha> # v4
+      - uses: actions/checkout@<sha> # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@<sha> # v4
+      - uses: actions/setup-node@<sha> # v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
-          cache: npm
+          package-manager-cache: false   # a poisoned cache must not reach a release
       - run: npm ci
       - run: npm run verify
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}   # drop this when npm trusted publishing is configured
+      - run: npm publish --access public   # no token; provenance is added automatically
 ```
 
-Protect the `release` environment with required reviewers. Prefer npm trusted publishing (OIDC) so no token is stored.
+Protect the `release` environment with required reviewers. This job uses npm trusted publishing, which needs npm 11.5.1 and Node.js 22.14 or later and a trusted publisher configured on npmjs.com with this exact workflow file name. See `npm-package-publishing`.
 
 ## Reusable workflow
 
@@ -121,22 +119,22 @@ on:
     inputs:
       node-version:
         type: string
-        default: "22"
+        default: "24"
 permissions:
   contents: read
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@<sha> # v4
-      - uses: actions/setup-node@<sha> # v4
+      - uses: actions/checkout@<sha> # v7
+      - uses: actions/setup-node@<sha> # v7
         with:
           node-version: ${{ inputs.node-version }}
           cache: npm
       - run: npm ci && npm test
 ```
 
-Call it with `uses: ./.github/workflows/node-ci.yml` and `with: { node-version: "22" }`.
+Call it with `uses: ./.github/workflows/node-ci.yml` and `with: { node-version: "24" }`.
 
 ## Hardening checklist
 
@@ -164,6 +162,6 @@ Call it with `uses: ./.github/workflows/node-ci.yml` and `with: { node-version: 
 - [Security hardening for GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
 - [Workflow syntax](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions)
 - [Dependabot version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates)
-- [npm provenance](https://docs.npmjs.com/generating-provenance-statements)
+- [npm trusted publishers](https://docs.npmjs.com/trusted-publishers)
 - [actionlint](https://github.com/rhysd/actionlint)
 - [zizmor](https://github.com/zizmorcore/zizmor)

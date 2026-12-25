@@ -6,8 +6,8 @@ on:
       - main
     paths:
       - package.json
-      - AGENTS.md
       - skills/**
+      - templates/**
       - README.md
       - LICENSE
   workflow_dispatch:
@@ -105,11 +105,13 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf release
-          mkdir -p release/agents-md-skills-v"$VERSION" release/agents-md-bundle-v"$VERSION"
+          mkdir -p release/agents-md-skills-v"$VERSION"
 
           cp -R skills release/agents-md-skills-v"$VERSION"/
-          cp AGENTS.md README.md LICENSE release/agents-md-bundle-v"$VERSION"/
-          cp -R skills release/agents-md-bundle-v"$VERSION"/
+          cp LICENSE release/agents-md-skills-v"$VERSION"/
+          # The bundle is what the CLI writes to a project, with every skill.
+          node bin/cli.js init release/agents-md-bundle-v"$VERSION" --skills all --yes
+          cp LICENSE release/agents-md-bundle-v"$VERSION"/.agents/LICENSE
 
           (
             cd release
