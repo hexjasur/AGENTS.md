@@ -25,6 +25,15 @@ Load this after `SKILL.md` when writing configuration or implementing patterns. 
 }
 ```
 
+### Moving to TypeScript 7
+
+TypeScript 7 is the native compiler. Before upgrading, fix what version 6 reports as deprecated:
+
+- Replace `baseUrl` with `paths` relative to the config file, or with `imports` in `package.json`.
+- Replace `moduleResolution: "node"` with `"bundler"` for apps or `"nodenext"` for Node.js packages.
+- List ambient types explicitly, for example `"types": ["vite/client", "node"]`.
+- Check tools that use the compiler API, such as typescript-eslint and code generators. If one does not support version 7 yet, keep TypeScript 6 installed for it as its documentation describes.
+
 `noUncheckedIndexedAccess` makes `array[i]` possibly `undefined`, which catches real bugs. Add it to existing projects gradually.
 
 ## Async state as a discriminated union
@@ -78,6 +87,20 @@ useEffect(() => {
 ```
 
 Prefer a data library or router loader for real apps. Use this shape only for simple cases.
+
+## Effect event (React 19.2)
+
+```tsx
+function ChatRoom({ roomId, theme }: { roomId: string; theme: Theme }) {
+  const onConnected = useEffectEvent(() => showToast('Connected', theme));
+
+  useEffect(() => {
+    const connection = connect(roomId);
+    connection.on('connected', () => onConnected());
+    return () => connection.disconnect();
+  }, [roomId]); // a theme change does not reconnect
+}
+```
 
 ## Form with an Action (React 19)
 
@@ -152,6 +175,8 @@ Enable `react-hooks` lint rules (rules of hooks and exhaustive dependencies) and
 - [React documentation](https://react.dev/)
 - [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect)
 - [React 19 release notes](https://react.dev/blog/2024/12/05/react-19)
+- [useEffectEvent](https://react.dev/reference/react/useEffectEvent)
+- [Activity](https://react.dev/reference/react/Activity)
 - [React Compiler](https://react.dev/learn/react-compiler)
 - [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
 - [Tailwind CSS](https://tailwindcss.com/docs)

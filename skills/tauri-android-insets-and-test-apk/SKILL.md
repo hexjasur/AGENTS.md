@@ -4,8 +4,8 @@ description: Fix a Tauri 2 Android WebView that draws under the status bar or na
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
-  last_reviewed: "2026-12-10"
+  version: "1.1.0"
+  last_reviewed: "2026-12-25"
 ---
 
 # Tauri Android: Native Insets and Branch Test APK
@@ -32,15 +32,15 @@ Fix the overlap in native Android code, not with CSS. Then give the team a way t
    - The Kotlin class extends `Plugin`, is annotated `@TauriPlugin`, and overrides `load(webView: WebView)`. In `load`, attach a `ViewCompat` insets listener to the WebView's parent, pad it by `systemBars() or displayCutout()`, and return `WindowInsetsCompat.CONSUMED`. Consuming stops the WebView from adding its own offset.
 4. Add `tauri-plugin-system-insets = { path = "tauri-plugin-system-insets" }` to `src-tauri/Cargo.toml` and `.plugin(tauri_plugin_system_insets::init())` to `src-tauri/src/lib.rs`.
 5. Remove the Android-only safe-area fallback from the frontend. Keep `viewportFit: "cover"`; it is harmless. Do not add margins or padding in CSS to compensate.
-6. Verify with the repo's own scripts. Run `bun run icons:sync` first, because `src-tauri/icons/` is gitignored and the Tauri macros need it.
-   - `bun run lint` and `bun run build` must pass.
+6. Verify with the repo's own scripts and package manager. If `src-tauri/icons/` is gitignored, generate the icons first, because the Tauri macros need them.
+   - The project's lint and build scripts must pass.
    - `cargo check` in `src-tauri` must pass. On Linux it needs `libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libsoup-3.0-dev pkg-config`.
    - `cargo check --target aarch64-linux-android` needs the target's std. If it is unavailable, say so. Do not report the Kotlin as compiled.
    - Do not commit `src-tauri/gen/schemas/*` changes that `cargo check` produces. They are unrelated drift.
 7. Add `.github/workflows/android-test-apk.yml`. Read `references/workflow.md` for the full template. Required parts:
    - `workflow_dispatch` with a required `branch` input.
    - `actions/checkout` with `ref: ${{ inputs.branch }}`.
-   - A debug build: `bun run tauri:android:build --apk --debug --target aarch64`.
+   - A debug build: `<runner> tauri android build --apk --debug --target aarch64`, where `<runner>` is `npx`, `pnpm`, `yarn`, or `bunx`.
    - Sanitize the branch name before the artifact name, because `/` is invalid in artifact names.
    - `retention-days: 14`. No tags, releases, or updater artifacts.
 8. The Actions UI shows `workflow_dispatch` only for workflows on the default branch. To test a branch before merge, add the workflow to that branch and dispatch through the API with `ref` set to that branch. Read `references/workflow.md` for the command.
@@ -58,7 +58,5 @@ Fix the overlap in native Android code, not with CSS. Then give the team a way t
 
 - "Use workflow from" selects the workflow file's branch. The `branch` input selects the code that gets built. They are separate.
 - An artifact name containing `/` fails after a successful build. The APK is lost unless it is uploaded again.
-- In Claude Code sessions, `gh pr create` can fail with a GraphQL 403. Use `gh api repos/<owner>/<repo>/pulls` and `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge`.
-- A merge may fail with HTTP 405 "merge conflicts". Merge the base into the branch, resolve the conflict, and push before merging.
 
 Read `references/plugin.md` for the plugin files and `references/workflow.md` for the workflow template and dispatch commands.

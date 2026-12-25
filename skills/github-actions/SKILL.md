@@ -4,8 +4,8 @@ description: Write, secure, speed up, and debug GitHub Actions workflows with le
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
-  last_reviewed: "2026-10-25"
+  version: "1.1.0"
+  last_reviewed: "2026-12-25"
 ---
 
 # GitHub Actions

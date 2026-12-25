@@ -1,10 +1,10 @@
 ---
 name: i18n-localization
-description: Internationalize and localize apps and websites: translation keys, ICU MessageFormat, plurals, the Intl API for dates, numbers, and currency, locale detection and fallback, RTL support, hreflang, and Uzbek in Latin and Cyrillic scripts. Use when adding multiple languages, extracting hardcoded strings, writing translation files, fixing plural or date formatting, supporting uz, ru, or en locales, or reviewing an app for localization bugs.
+description: Internationalize and localize apps and websites, covering translation keys, ICU MessageFormat, plurals, the Intl API for dates, numbers, and currency, locale detection and fallback, RTL support, hreflang, and Uzbek in Latin and Cyrillic scripts. Use when adding multiple languages, extracting hardcoded strings, writing translation files, fixing plural or date formatting, supporting uz, ru, or en locales, or reviewing an app for localization bugs.
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
+  version: "1.0.1"
   last_reviewed: "2026-10-30"
 ---
 

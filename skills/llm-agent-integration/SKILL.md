@@ -1,10 +1,10 @@
 ---
 name: llm-agent-integration
-description: Build, review, and harden LLM chat and coding-agent features in apps: OpenRouter or OpenAI-compatible APIs, streaming, tool calling, agent loops, context and token budgets, API key handling, prompt injection defense, and safe file or shell access. Use when adding AI chat, a codebase or file agent, function calling, model selection, cost limits, or reviewing an agent for security.
+description: Build, review, and harden LLM chat and coding-agent features in apps, covering OpenRouter or OpenAI-compatible APIs, streaming, tool calling, agent loops, context and token budgets, API key handling, prompt injection defense, and safe file or shell access. Use when adding AI chat, a codebase or file agent, function calling, model selection, cost limits, or reviewing an agent for security.
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
+  version: "1.0.1"
   last_reviewed: "2026-10-30"
 ---
 

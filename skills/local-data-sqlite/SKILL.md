@@ -1,10 +1,10 @@
 ---
 name: local-data-sqlite
-description: Design and harden local SQLite storage for desktop and mobile apps, including Tauri with rusqlite, sqlx, or tauri-plugin-sql: schema design, migrations, WAL mode, transactions, parameterized queries, indexes, backups, export, and storing chat history or settings. Use when persisting app data locally, adding or changing tables, writing migrations, fixing database locked errors, or planning backup and data export.
+description: Design and harden local SQLite storage for desktop and mobile apps, including Tauri with rusqlite, sqlx, or tauri-plugin-sql, covering schema design, migrations, WAL mode, transactions, parameterized queries, indexes, backups, export, and storing chat history or settings. Use when persisting app data locally, adding or changing tables, writing migrations, fixing database locked errors, or planning backup and data export.
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.0.0"
+  version: "1.0.1"
   last_reviewed: "2026-10-30"
 ---
 

@@ -4,8 +4,8 @@ description: Create, review, validate, evaluate, and improve Agent Skills (SKILL
 license: MIT
 metadata:
   author: hexjasur
-  version: "1.1.0"
-  last_reviewed: "2026-10-25"
+  version: "1.2.0"
+  last_reviewed: "2026-12-25"
 ---
 
 # Skill Authoring
@@ -48,6 +48,8 @@ A skill is a focused, reusable capability the agent loads on demand. Write only 
 - Unverifiable advice ("write clean code") is noise. Prefer observable rules and concrete thresholds.
 - Facts about fast-moving platforms go stale. Link to official sources and record a review date or version.
 - Frontmatter must be valid YAML and start on line 1; a name that does not match its directory fails validation.
+- An unquoted description that contains `: ` (colon and space) or ` #` is invalid or cut-off YAML. Strict clients then skip the skill without a message. Rephrase it, or quote the whole value.
+- A skill in the wrong folder never loads. Claude Code reads `.claude/skills/`; Codex, Cursor, GitHub Copilot, and Gemini CLI read `.agents/skills/`. Confirm that the client lists the skill before judging its text.
 
 ## Writing AGENTS.md
 
