@@ -1,0 +1,50 @@
+{
+  "categories": {
+    "Every project": {
+      "project-context": "Turn AGENTS.md into verified commands, conventions, and traps for this repository",
+      "systematic-debugging": "Reproduce, narrow, and prove a root cause before changing code",
+      "repo-quality": "Architecture, readability, tests, CI, and open-source readiness",
+      "git-workflow": "Safe branches, rebases, conflict resolution, and history repair"
+    },
+    "Web apps": {
+      "nextjs-app-router": "Next.js 16+: Cache Components, Server Actions, streaming, and upgrades",
+      "react-typescript": "React 19+ and strict TypeScript: state, effects, forms, and types",
+      "ui-ux-design": "Layout, typography, color, and motion that do not look generic",
+      "web-accessibility": "WCAG 2.2 AA: keyboard, focus, screen readers, and contrast",
+      "web-performance": "LCP, INP, and CLS: measure first, then fix the real bottleneck",
+      "web-seo": "Metadata, structured data, indexing, and AI search visibility",
+      "modern-web-guidance": "Native HTML, CSS, and browser APIs before another dependency",
+      "testing-web": "Vitest, Testing Library, Playwright, MSW, and flaky-test repair",
+      "i18n-localization": "Translation keys, ICU plurals, Intl, RTL, and Uzbek scripts",
+      "figma-to-code": "Turn Figma frames into tokens and accessible components"
+    },
+    "Backend and data": {
+      "postgres-database": "Schemas, zero-downtime migrations, query tuning, and row-level security",
+      "local-data-sqlite": "Local SQLite for desktop and mobile apps, with migrations and backups",
+      "web-security": "CSP, XSS, CSRF, SSRF, sessions, secrets, and supply chain",
+      "error-handling-observability": "Error policy, structured logs, metrics, retries, and alerts"
+    },
+    "AI features": {
+      "mcp-server": "Build, secure, and test MCP servers with the TypeScript SDK v2",
+      "llm-agent-integration": "Streaming chat, tool calling, agent loops, budgets, and injection defense"
+    },
+    "Desktop, mobile, and languages": {
+      "tauri-best-practices": "Tauri 2: Rust commands, capabilities, IPC, and packaging",
+      "tauri-auto-update": "Signed auto-updates, release workflow, and update screens",
+      "tauri-android-insets-and-test-apk": "Fix Android system-bar overlap and build test APKs in CI",
+      "rust-best-practices": "Ownership, error types, async with Tokio, clippy, and testing",
+      "python-best-practices": "uv, Ruff, typing, asyncio, and pytest",
+      "numerical-methods": "Root finding, integration, ODEs, tolerances, and convergence tests"
+    },
+    "Shipping": {
+      "github-actions": "Secure, fast workflows: pinning, permissions, caching, and OIDC",
+      "npm-package-publishing": "Exports, types, tarball checks, and publishing without tokens",
+      "skill-authoring": "Write, test, and tune Agent Skills and AGENTS.md files"
+    },
+    "Ren'Py visual novels": {
+      "renpy-visual-novel": "Scripts, variables, saves, translation, and builds",
+      "renpy-ui-screens": "Dialogue box, menus, quick menu, and settings screens",
+      "renpy-main-menu-design": "Animated main menu, logo placement, and audio"
+    }
+  }
+}

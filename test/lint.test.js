@@ -74,6 +74,22 @@ test('linter catches broken links, outdated reviews, secrets, and remote shell p
   assert.match(issues, /pipes remote content to a shell/);
 }));
 
+test('linter rejects descriptions that strict YAML parsers refuse, and accepts them when quoted', async () => withTempDir(async (directory) => {
+  await createSkill(directory, 'example-skill', 'Follow the guide.');
+  const skillFile = path.join(directory, 'example-skill', 'SKILL.md');
+  const content = await readFile(skillFile, 'utf8');
+  const original = 'description: A skill for a focused task. Use when this task is requested.';
+  const lintWith = async (description) => {
+    await writeFile(skillFile, content.replace(original, () => `description: ${description}`));
+    return (await lintSkills(directory))[0].issues.join('\n');
+  };
+  assert.match(await lintWith('Build APIs: REST and RPC. Use when needed.'), /not valid YAML: it contains ": "/);
+  assert.match(await lintWith('Fix issue #1 fast. Use when needed.'), /not valid YAML: it contains " #"/);
+  assert.match(await lintWith('[Beta] Do things. Use when needed.'), /not valid YAML: it starts with "\["/);
+  assert.equal(await lintWith('"Build APIs: REST and RPC. Use when needed."'), '');
+  assert.equal(await lintWith('Read https://example.com first. Use when needed.'), '');
+}));
+
 test('linter rejects a target that is not a regular directory', async () => withTempDir(async (directory) => {
   await assert.rejects(lintSkills(path.join(directory, 'missing')), /ENOENT/);
 }));

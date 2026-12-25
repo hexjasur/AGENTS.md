@@ -1,48 +1,48 @@
 {
   "name": "@hexjasur/agents-md",
   "version": "1.8.0",
-  "description": "Install safe AGENTS.md instructions and modular Agent Skills for coding agents",
+  "description": "Agent Skills and AGENTS.md matched to your project, for Claude Code, Codex, Cursor, Copilot, and Gemini CLI",
   "license": "MIT",
   "type": "module",
   "keywords": [
     "agents.md",
-    "agent skills",
+    "agent-skills",
     "skills",
-    "ai agents",
-    "coding agents",
-    "modern web guidance",
-    "web performance",
-    "accessibility",
-    "seo",
-    "security",
-    "tauri",
-    "renpy",
-    "visual novel",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "cursor",
+    "github-copilot",
+    "gemini-cli",
+    "ai-agents",
+    "coding-agent",
+    "mcp",
+    "nextjs",
     "react",
-    "github actions",
-    "auto update",
+    "typescript",
+    "tauri",
+    "postgresql",
+    "python",
+    "renpy",
     "cli"
   ],
   "bin": {
     "agents-md": "bin/cli.js"
   },
   "files": [
-    "AGENTS.md",
-    "LICENSE",
-    "bin/",
+    "bin/cli.js",
     "lib/",
+    "!lib/eval-runner.js",
     "skills/",
-    "evals/",
-    "assets/",
-    "install-agents.sh",
-    "README.md"
+    "templates/",
+    "catalog.json"
   ],
   "scripts": {
     "test": "node --test",
-    "lint": "node bin/cli.js lint",
-    "validate:skills": "node --test test/skills.test.js",
+    "lint": "node bin/cli.js lint skills",
+    "sync": "node scripts/sync-docs.js",
     "eval": "node bin/eval.js",
-    "verify": "npm test && npm run lint -- skills --max-review-age-days 365 && npm run validate:skills && npm pack --dry-run"
+    "verify": "npm test && npm run lint -- --max-review-age-days 365 && npm pack --dry-run"
   },
   "engines": {
     "node": ">=18"

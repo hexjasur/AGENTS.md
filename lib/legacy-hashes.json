@@ -1,0 +1,97 @@
+{
+  "figma-to-code": [
+    "1f5c19ea2e668833345a61edfa85708ded13c4e2e1d5e03b20ee8131b279f8a7"
+  ],
+  "github-actions": [
+    "1d187229e853c6cf2004803eca2c48c490e39c0c578eb5f93d06058e32f40b68",
+    "26884f765bea8274b882d3408ca2fcf3daf492e7190b8f94903b9f684dc29c36"
+  ],
+  "i18n-localization": [
+    "5dd5ca8e4aabfc8207ec402bf8b5c17522b1daeaf037b3898e54ed42feab867c"
+  ],
+  "llm-agent-integration": [
+    "1b966eb5744c2e22dc15538eae6c02ef7c3bcce6d138ec0d1f41ff1e9d95426b",
+    "8f3329f34797afd2809039c4fba4bb6c2728b0d55d61eb03565ee2591e8d0e2a"
+  ],
+  "local-data-sqlite": [
+    "95e09ccee7bc116a420a61a0beb9580d5e9a4c092e47992b03e3862ca2b802ac"
+  ],
+  "modern-web-guidance": [
+    "3e497247f1991485371c9e14c5fd2e6fdb297cd6190df5be8fe431ccb9a0d394",
+    "514fea7dacdafa8c5df9fd7ffe0a285cc5fe7395f0b415af289838b588ee8fa5",
+    "fdbfd2fa42a606be7d91394883629ff6ff367a2ae5d8342092e41387ece4a559"
+  ],
+  "numerical-methods": [
+    "85a47adb00f0cf035b69e42b245b4f804c7735d2a65c57a14832632ac9d68b2f"
+  ],
+  "react-typescript": [
+    "bc29e623b2e60f2054347e0fcc1dd1baccbc5cf3323a64690128cd8239658fb0",
+    "e85918d9dd90bbabb87ec21faabb6a7d21417852e59594e08bb4606cb8a1d3db"
+  ],
+  "renpy-main-menu-design": [
+    "21d36266bab235aac87778e812505d6bca0c37cad506cf7524aaf215c5d41ad2",
+    "465ea53d6e2c37da87cfbecb81d88e70dbbd4fa8bbec401e6773d4db3b4a3959"
+  ],
+  "renpy-ui-screens": [
+    "4dbd8a0694a763e296a07e066700126b4d3bf53adb3f734dcbf4a1c072151bc5",
+    "d027e8c0325f9c7d0b8cfeec2f11cb38415a36fb4cbacded0f8f356e5d3fe2a3",
+    "ff1125b6b905dfea3001782d49a19f3b4b49b0edf43cdff4d2f227bed6e9ba03"
+  ],
+  "renpy-visual-novel": [
+    "c3850b12857e184fc9c0c941db1ecda532db22a7cb565f7af950472ae1977fd3",
+    "d1d95cc06f4715ad5a4c34cc33a56ca8b1b190beeef66f02bc46cb20f58dd378"
+  ],
+  "repo-quality": [
+    "2c17ab97d9130a1c05a5546acf79cfcb6db9e9d2650c702ec6285a9b2ca3d21e",
+    "8d3cd8cf4f584ae60e6a6967a29829792027df4c322e831cea8f8dd3b5e7d632",
+    "97fbdab0bec7e157e36ad7aeaa9f1c1c7dd1d63cd01129210942004771e145e4"
+  ],
+  "rust-best-practices": [
+    "347de19a00146e1d2e86c571feac0fbba9eba718cd3d38a6f925bea9d29c7b06"
+  ],
+  "skill-authoring": [
+    "4b25378fa598f34078ba11558c4c4305434fa735e8bd5b2d271aaf645ea023cd",
+    "6f96d4a04d015cfc5117f9cf5aff8fdfe80cf499cc7ceb49499ef51f247933d8",
+    "8e95796867858ff53b0eb8cce7c8fe049c33a129c529c00ede42c35d52de0f4d"
+  ],
+  "tauri-android-insets-and-test-apk": [
+    "322aab0ea4a55f0bed7567669700cb7cfd865b0e6b1107880d26d107642a59d3"
+  ],
+  "tauri-auto-update": [
+    "6e342a6e91888c8eb46806de7a30eca58635d925d7be683de44782d064220be2",
+    "a96e8e3023b67dc34d85e67bb64e625534470fdcb84951cc9ea4f2b6c70c9612",
+    "f17c2857f2d3129ea925d13b822f2b251efd35ad1d71294dae1199d150db7b68"
+  ],
+  "tauri-best-practices": [
+    "70d8de25552e7f4db4fa452ba5230a2e8ec3756dc14a8850fc2977a5748a3444",
+    "b30bf98dae842df08838063249d2c1bca24bb6d8bbe2d976da668bda8bfcf6f2"
+  ],
+  "testing-web": [
+    "9a9fbbb9e6b9b76fc14e5b9dc766a167da03adb6fe59446972b8106e93257348",
+    "e303f9ce153a501e3dacc5ce027d803ce751698c2b704b9fc40cbe57f389900d"
+  ],
+  "ui-ux-design": [
+    "5e39f6d8b88e85f0d7c3065a530c83d73cf548f7c6f8242bcdcce32dcac895db",
+    "a1486c537679c0c4767bfd47dca8b33d8349470fb2c58a138fc989101eb893f1"
+  ],
+  "web-accessibility": [
+    "46189fe4ca92fcb1bb33b61d053ffbd003cf8a40508cd93bc9d8a1997171836f",
+    "5677e7031a24bdf329a69437086e1ccbf70cf612bf7072930a1e44ffcd8d0275",
+    "5a5fd96f13ec8d5a8980d8aaf220611d9cb3537f10bd03758150f4a35f28fd3a"
+  ],
+  "web-performance": [
+    "5be01b57f921f5b9a6bd561ff425444ae952acd015417e81b6b5a38bbb906abf",
+    "5c67b5029f3fa00c6f1b1b76ab22dc4fc2c60441e6a4d5f955cc22f8d607b2a6",
+    "fccdeb3e4bbfd47569b71a4dfaecf8028439b401f75f454a02d02d77e1d2194a"
+  ],
+  "web-security": [
+    "2bbe1748dc16311a8d7482c7dfd10eb7a237f46d6c80c25e7d263044f357fcf9",
+    "613d91c6064764e605bd89e7f42e6b218e078ab413ebc63ef7d4b39311c509d3",
+    "d5cbf5dc194d1768ede8770a43a66369cf4db0177221027b22ae745cde720f0c"
+  ],
+  "web-seo": [
+    "0a35b1a565a6a624ed1b8418db336ae8d47267f71a8f0fe67e2382f91461bfb0",
+    "18d2f4552922629fa8c64be0e1614a127ef3668c9a4c13ccdc88cd007a81012e",
+    "854296d40e2083ff274879e7ca411ff51485a268eb6c9d60466c866a6dd83438"
+  ]
+}
